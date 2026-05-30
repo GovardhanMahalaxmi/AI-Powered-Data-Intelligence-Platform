@@ -1,0 +1,28 @@
+# Copy this to ~/.dbt/profiles.yml and fill in your ADW credentials
+
+oracle_adw:
+  target: dev
+  outputs:
+    dev:
+      type: oracle
+      host: "{{ env_var('ORACLE_ADW_HOST') }}"
+      port: 1522
+      user: "{{ env_var('ORACLE_ADW_USER') }}"
+      password: "{{ env_var('ORACLE_ADW_PASSWORD') }}"
+      database: "{{ env_var('ORACLE_ADW_SERVICE') }}"
+      schema: DEV
+      protocol: tcps
+      wallet_location: "{{ env_var('ORACLE_WALLET_DIR') }}"
+      threads: 4
+
+    prod:
+      type: oracle
+      host: "{{ env_var('ORACLE_ADW_HOST') }}"
+      port: 1522
+      user: "{{ env_var('ORACLE_ADW_USER') }}"
+      password: "{{ env_var('ORACLE_ADW_PASSWORD') }}"
+      database: "{{ env_var('ORACLE_ADW_SERVICE') }}"
+      schema: PROD
+      protocol: tcps
+      wallet_location: "{{ env_var('ORACLE_WALLET_DIR') }}"
+      threads: 8
